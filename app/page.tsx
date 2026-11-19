@@ -73,7 +73,7 @@ export default function Home() {
             </p>
 
             <div className="profile-blocks">
-              <div className="profile-block"><span>Current interests</span><div className="interest-list"><span>Post-training</span><span>Agentic RL</span><span>World Models (WAM)</span><span>MLLMs</span></div></div>
+              <div className="profile-block"><span>Current interests</span><div className="interest-list"><span>Robot-Use-Agent</span><span>Post-training</span><span>World Models (WAM)</span><span>VLMs</span></div></div>
             </div>
 
             <div className="hero-actions">
