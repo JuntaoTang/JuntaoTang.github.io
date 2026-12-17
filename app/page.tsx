@@ -52,6 +52,13 @@ function ArrowLink({ href, children }: { href: string; children: ReactNode }) {
 }
 
 export default function Home() {
+  const blogItems = selectedPosts.map((post) => (
+    <article className="blog-item" key={post.href}>
+      <div className="blog-meta"><time dateTime={post.date}>{formatBlogDate(post.date)}</time><BlogKeywords keywords={post.keywords} /></div>
+      <div><h3><a href={post.href}>{post.title}</a></h3>{post.description && <p>{post.description}</p>}</div>
+    </article>
+  ));
+
   return (
     <main className="site-shell">
       <SiteNav active="home" />
@@ -86,12 +93,8 @@ export default function Home() {
         <section className="blogs-section" aria-labelledby="latest-blogs-title">
           <div className="section-heading"><h2 id="latest-blogs-title">Selected Blogs</h2><a className="arrow-link" href="/blogs/">All posts <span aria-hidden="true">↗</span></a></div>
           <div className="latest-blogs-list" role="region" aria-label="Latest blog posts, scroll for more" tabIndex={0}>
-            {selectedPosts.length === 0 ? <p className="blog-empty">No posts yet.</p> : selectedPosts.map((post) => (
-              <article className="blog-item" key={post.href}>
-                <div className="blog-meta"><time dateTime={post.date}>{formatBlogDate(post.date)}</time><BlogKeywords keywords={post.keywords} /></div>
-                <div><h3><a href={post.href}>{post.title}</a></h3>{post.description && <p>{post.description}</p>}</div>
-              </article>
-            ))}
+            {blogItems.length === 0 ? <p className="blog-empty">No posts yet.</p> : blogItems.slice(0, 2)}
+            {blogItems.length > 2 && <div className="blog-archive">{blogItems.slice(2)}</div>}
           </div>
         </section>
 
@@ -100,11 +103,15 @@ export default function Home() {
           <NewsList>
             <article className="news-item">
               <time dateTime="2026-12">[Dec. 2026]</time>
-              <p>Two papers, <a href="https://arxiv.org/abs/2610.05413" target="_blank" rel="noreferrer">A Strong Baseline for Evaluating Vision Encoders in Multimodal Large Language Models</a> and <a href="https://arxiv.org/abs/2606.02576" target="_blank" rel="noreferrer">ProtoAda</a>, were accepted to <strong>ICLR 2027</strong>.</p>
+              <p><a href="https://github.com/LAMDA-CL/Prism" target="_blank" rel="noreferrer">Prism</a> received funding through the <a href="https://mp.weixin.qq.com/s/ExMlD1sa0vet5DjpSUuaXg?scene=1" target="_blank" rel="noreferrer">Seed Program of the CCF Youth Open Source Fund</a>.</p>
             </article>
             <article className="news-item">
               <time dateTime="2026-12">[Dec. 2026]</time>
-              <p>We open-source <a href="https://littleor.github.io/TurboRUA/" target="_blank" rel="noreferrer">TurboRUA</a>, a compact, tool-free robot-use agent, with <a href="https://github.com/Littleor/TurboRUA" target="_blank" rel="noreferrer">training and evaluation code</a>, <a href="https://huggingface.co/collections/336labs/turborua" target="_blank" rel="noreferrer">model checkpoints and training data</a> (<a href="https://arxiv.org/abs/2612.21840" target="_blank" rel="noreferrer">Paper</a>).</p>
+              <p>Two papers were accepted to <strong>ICLR 2027</strong>.</p>
+            </article>
+            <article className="news-item">
+              <time dateTime="2026-12">[Dec. 2026]</time>
+              <p>We released <a href="https://littleor.github.io/TurboRUA/" target="_blank" rel="noreferrer">TurboRUA</a>, including the <a href="https://arxiv.org/abs/2612.21840" target="_blank" rel="noreferrer">paper</a>, <a href="https://github.com/Littleor/TurboRUA" target="_blank" rel="noreferrer">code</a>, <a href="https://huggingface.co/collections/336labs/turborua" target="_blank" rel="noreferrer">model checkpoints and training data</a>.</p>
             </article>
             <article className="news-item">
               <time dateTime="2026-10">[Oct. 2026]</time>
