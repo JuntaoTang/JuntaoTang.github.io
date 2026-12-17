@@ -140,10 +140,10 @@ export default function Home() {
             <div className="feature-copy">
               <h3><a href={turboRUA.project} target="_blank" rel="noreferrer">{turboRUA.title}</a></h3>
               <p className="feature-venue"><a href={turboRUA.link} target="_blank" rel="noreferrer">{turboRUA.venueShort}</a> <span className="first-author">Co-first author</span></p>
-              <p className="feature-summary">Can a 4B model control a robot on tasks its 27B teacher struggles with? TurboRUA learns from expert demonstrations, then practices in simulation to find its own way to complete the task.</p>
+              <p className="feature-summary">TurboRUA trains a small vision-language model to control a robot directly. It learns from teacher and expert trajectories, then uses reinforcement learning to finish tasks in fewer steps.</p>
             </div>
             <div className="feature-video">
-              <video controls playsInline preload="none" poster="/assets/media/turborua-poster.jpg?v=2" aria-label="TurboRUA method walkthrough">
+              <video controls playsInline preload="none" poster="/assets/media/turborua-poster.jpg?v=3" aria-label="TurboRUA method walkthrough">
                 <source src={turboRUA.video} type="video/mp4" />
                 <a href={turboRUA.video}>Watch the TurboRUA video</a>
               </video>

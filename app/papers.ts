@@ -32,7 +32,7 @@ export const turboRUA = {
   project: 'https://littleor.github.io/TurboRUA/',
   code: 'https://github.com/Littleor/TurboRUA',
   huggingFace: 'https://huggingface.co/collections/336labs/turborua',
-  video: '/assets/media/turborua.mp4?v=2',
+  video: '/assets/media/turborua.mp4?v=3',
 } satisfies Paper;
 
 export const papers: Paper[] = [
