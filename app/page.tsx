@@ -143,7 +143,7 @@ export default function Home() {
               <p className="feature-summary">Can a 4B model control a robot on tasks its 27B teacher struggles with? TurboRUA learns from expert demonstrations, then practices in simulation to find its own way to complete the task.</p>
             </div>
             <div className="feature-video">
-              <video controls playsInline preload="none" poster="/assets/media/turborua-poster.jpg" aria-label="TurboRUA method walkthrough">
+              <video controls playsInline preload="none" poster="/assets/media/turborua-poster.jpg?v=2" aria-label="TurboRUA method walkthrough">
                 <source src={turboRUA.video} type="video/mp4" />
                 <a href={turboRUA.video}>Watch the TurboRUA video</a>
               </video>
