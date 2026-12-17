@@ -73,7 +73,7 @@ export default function Home() {
             </p>
 
             <div className="profile-blocks">
-              <div className="profile-block"><span>Current interests</span><div className="interest-list"><span>Robot-Use-Agent</span><span>Post-training</span><span>World Models (WAM)</span><span>VLMs</span></div></div>
+              <div className="profile-block"><span>Research interests</span><div className="interest-list"><span>My research centers on vision-language models (VLMs), including architectures and training, VLM-based robot-use agents, and continual learning of VLMs (previously).</span></div></div>
             </div>
 
             <div className="hero-actions">
