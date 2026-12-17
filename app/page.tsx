@@ -72,9 +72,7 @@ export default function Home() {
               I am currently an undergraduate student in the School of Computer Science at <a href="https://www.nju.edu.cn/" target="_blank" rel="noreferrer">Nanjing University</a> and an incoming Ph.D. student at the <a href="https://sai.sjtu.edu.cn/" target="_blank" rel="noreferrer">School of Artificial Intelligence</a> (SAI), <a href="https://en.sjtu.edu.cn/" target="_blank" rel="noreferrer">Shanghai Jiao Tong University</a>, advised by Prof. <a href="https://mingdachen.github.io/" target="_blank" rel="noreferrer">Mingda Chen</a>. Previously, I was a research intern in the <a href="https://www.lamda.nju.edu.cn/CH.MainPage.ashx" target="_blank" rel="noreferrer">LAMDA Group</a> under the supervision of Prof. <a href="https://www.lamda.nju.edu.cn/zhoudw/?AspxAutoDetectCookieSupport=1" target="_blank" rel="noreferrer">Da-Wei Zhou</a>.
             </p>
 
-            <div className="profile-blocks">
-              <div className="profile-block"><span>Research interests</span><div className="interest-list"><span>My research centers on vision-language models (VLMs), including architectures and training, VLM-based robot-use agents, and continual learning of VLMs (previously).</span></div></div>
-            </div>
+            <p className="hero-lede">My research centers on vision-language models (VLMs), including continual learning (previously), architecture exploration and training, and VLMs for robot-use agents (RUAs).</p>
 
             <div className="hero-actions">
               <ArrowLink href="/publications/">View publications</ArrowLink>

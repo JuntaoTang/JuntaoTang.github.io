@@ -72,6 +72,15 @@ export const papers: Paper[] = [
     media: 'https://mp.weixin.qq.com/s/uJqE_5Acw9war3laNVFGcw',
   },
   {
+    label: 'Preprint', status: 'Preprint',
+    title: 'Prism: A Plug-in Reproducible Infrastructure for Scalable Multimodal Continual Instruction Tuning',
+    authors: [{ name: 'Jun-Tao Tang', me: true }, { name: 'Yu-Cheng Shi' }, { name: 'Zhen-Hao Xie' }, { name: 'Da-Wei Zhou' }],
+    venueFull: 'Preprint ·', venueShort: 'arXiv:2605.26110', image: '/assets/papers/prism.png',
+    link: 'https://arxiv.org/abs/2605.26110', preprint: true,
+    code: 'https://github.com/LAMDA-CL/Prism',
+    huggingFace: 'https://huggingface.co/datasets/JuntaoTang/TriGap',
+  },
+  {
     label: 'ACM MM', status: 'Conference paper',
     title: 'Active Quality Assessment and Hierarchical Aggregation for Incomplete Multi-View Multi-Label Classification',
     authors: [
@@ -89,14 +98,5 @@ export const papers: Paper[] = [
     venueFull: 'International Conference on Learning Representations.', venueShort: 'ICLR 2027', image: '/assets/papers/protoada.png',
     link: 'https://arxiv.org/abs/2606.02576',
     code: 'https://github.com/LAMDA-CL/Prism',
-  },
-  {
-    label: 'Preprint', status: 'Preprint',
-    title: 'Prism: A Plug-in Reproducible Infrastructure for Scalable Multimodal Continual Instruction Tuning',
-    authors: [{ name: 'Jun-Tao Tang', me: true }, { name: 'Yu-Cheng Shi' }, { name: 'Zhen-Hao Xie' }, { name: 'Da-Wei Zhou' }],
-    venueFull: 'Preprint ·', venueShort: 'arXiv:2605.26110', image: '/assets/papers/prism.png',
-    link: 'https://arxiv.org/abs/2605.26110', preprint: true,
-    code: 'https://github.com/LAMDA-CL/Prism',
-    huggingFace: 'https://huggingface.co/datasets/JuntaoTang/TriGap',
   },
 ];
