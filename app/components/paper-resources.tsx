@@ -3,6 +3,7 @@ import type { Paper } from '../papers';
 export default function PaperResources({ paper }: { paper: Paper }) {
   const resources = [
     { label: 'Paper', href: paper.link },
+    { label: 'Project', href: paper.project },
     { label: 'Code', href: paper.code },
     { label: 'Hugging Face', href: paper.huggingFace },
     { label: 'Media', href: paper.media },

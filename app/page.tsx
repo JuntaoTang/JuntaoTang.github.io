@@ -52,7 +52,7 @@ function ArrowLink({ href, children }: { href: string; children: ReactNode }) {
 }
 
 export default function Home() {
-  const cram = papers[1];
+  const cram = papers.find((paper) => paper.title.startsWith('CRAM:'))!;
 
   return (
     <main className="site-shell">
@@ -102,6 +102,14 @@ export default function Home() {
         <section className="news-section" id="news" aria-labelledby="news-title">
           <div className="section-heading"><div><h2 id="news-title">News</h2></div></div>
           <NewsList>
+            <article className="news-item">
+              <time dateTime="2026-12">[Dec. 2026]</time>
+              <p>Two papers, <a href="https://arxiv.org/abs/2610.05413" target="_blank" rel="noreferrer">A Strong Baseline for Evaluating Vision Encoders in Multimodal Large Language Models</a> and <a href="https://arxiv.org/abs/2606.02576" target="_blank" rel="noreferrer">ProtoAda</a>, were accepted to <strong>ICLR 2027</strong>.</p>
+            </article>
+            <article className="news-item">
+              <time dateTime="2026-12">[Dec. 2026]</time>
+              <p>We open-source <a href="https://littleor.github.io/TurboRUA/" target="_blank" rel="noreferrer">TurboRUA</a>, a compact, tool-free robot-use agent, with <a href="https://github.com/Littleor/TurboRUA" target="_blank" rel="noreferrer">training and evaluation code</a>, <a href="https://huggingface.co/collections/336labs/turborua" target="_blank" rel="noreferrer">model checkpoints and training data</a> (<a href="https://arxiv.org/abs/2612.21840" target="_blank" rel="noreferrer">Paper</a>).</p>
+            </article>
             <article className="news-item">
               <time dateTime="2026-10">[Oct. 2026]</time>
               <p>We open-source <a href="https://github.com/JuntaoTang/MLLM-VisionEncoder-Eval" target="_blank" rel="noreferrer">MLLM-VisionEncoder-Eval</a>, a unified framework for evaluating and selecting vision encoders for MLLMs, and release <a href="https://huggingface.co/336labs/VisionEncoder-to-MLLM-ModelZoo" target="_blank" rel="noreferrer">checkpoints</a> from <strong>more than 200 MLLMs</strong> we trained (<a href="https://arxiv.org/abs/2610.05413" target="_blank" rel="noreferrer">Technical Report</a>).</p>
