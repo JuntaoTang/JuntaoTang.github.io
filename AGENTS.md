@@ -12,7 +12,7 @@
 
 ## 已确定的视觉约定
 
-- 头像保留完整比例和头顶，使用 `object-fit: contain`。
+- 头像保留完整比例和头顶，使用 `object-fit: contain`。桌面端姓名字顶对齐头像上沿，联系方式下沿对齐照片底部。简介和研究兴趣两段保持紧凑，不要将多余的高度分配到段落间。
 - 论文标题为 `Selected Publications & Preprints`。共一说明为 `(* Denotes co-first author)`，深红色 `#863434`、常规字重；作者后的共一星号使用同色，16px、加粗，与姓名间隔 2px。上标使用 baseline 加相对位移，避免与全局 sup 样式叠加造成过高。
 - 链接均不显示下划线。
 - 博客复用 `app/blogs/article.css`：Source Serif 4 正文与主标题，Source Sans 3 目录、摘要、图表和日期。新文章不另设整套字体或全局样式。
