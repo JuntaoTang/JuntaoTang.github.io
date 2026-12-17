@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-import { papers, type Author, type Paper } from './papers';
+import { papers, turboRUA, type Author, type Paper } from './papers';
 import SiteNav from './components/site-nav';
 import PaperResources from './components/paper-resources';
 import { formatBlogDate, selectedPosts } from './blogs/posts';
@@ -52,8 +52,6 @@ function ArrowLink({ href, children }: { href: string; children: ReactNode }) {
 }
 
 export default function Home() {
-  const cram = papers.find((paper) => paper.title.startsWith('CRAM:'))!;
-
   return (
     <main className="site-shell">
       <SiteNav active="home" />
@@ -140,11 +138,16 @@ export default function Home() {
           <div className="section-heading"><div><h2 id="feature-title">Featured paper</h2></div></div>
           <div className="feature-card">
             <div className="feature-copy">
-              <h3>{cram.title}</h3>
-              <p className="feature-venue">EMNLP 2026 (Main Conference) <span className="first-author">First author</span></p>
-              <p className="feature-summary">We study how a multimodal model can learn new tasks without forgetting old ones or continually adding more parameters. CRAM reuses experts with relevant skills and adds a small amount of capacity only when a new task needs it.</p>
+              <h3><a href={turboRUA.project} target="_blank" rel="noreferrer">{turboRUA.title}</a></h3>
+              <p className="feature-venue"><a href={turboRUA.link} target="_blank" rel="noreferrer">{turboRUA.venueShort}</a> <span className="first-author">Co-first author</span></p>
+              <p className="feature-summary">Can a 4B model control a robot on tasks its 27B teacher struggles with? TurboRUA learns from expert demonstrations, then practices in simulation to find its own way to complete the task.</p>
             </div>
-            <div className="feature-video"><video controls playsInline preload="none" poster="/assets/media/cram-cover-emnlp.png" aria-label="CRAM paper walkthrough"><source src="/assets/media/cram-explainer-v2.mp4" type="video/mp4" />Your browser does not support the video tag.</video></div>
+            <div className="feature-video">
+              <video controls playsInline preload="none" poster="/assets/media/turborua-poster.jpg" aria-label="TurboRUA method walkthrough">
+                <source src={turboRUA.video} type="video/mp4" />
+                <a href={turboRUA.video}>Watch the TurboRUA video</a>
+              </video>
+            </div>
           </div>
         </section>
         </div>

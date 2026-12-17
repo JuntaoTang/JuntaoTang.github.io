@@ -13,26 +13,30 @@ export type Paper = {
   huggingFace?: string;
   media?: string;
   slides?: string;
+  video?: string;
   preprint?: boolean;
   showEqual?: boolean;
 };
 
+export const turboRUA = {
+  label: 'Preprint', status: 'Preprint',
+  title: 'Think Faster, Act Better: Scaling Down Tool-Free Robot-Use Agents',
+  authors: [
+    { name: 'Dengming Zhang', equal: true }, { name: 'Jun-Tao Tang', me: true, equal: true },
+    { name: 'Kengyi Wang' }, { name: 'Xiru Hu' }, { name: 'Chenyu Wang' },
+    { name: 'Minghao Liu' }, { name: 'Enrong Xie' }, { name: 'Yilin Yang' }, { name: 'Mingda Chen' },
+  ],
+  venueFull: 'Preprint ·', venueShort: 'arXiv:2612.21840',
+  image: '/assets/papers/turborua.png', preprint: true, showEqual: true,
+  link: 'https://arxiv.org/abs/2612.21840',
+  project: 'https://littleor.github.io/TurboRUA/',
+  code: 'https://github.com/Littleor/TurboRUA',
+  huggingFace: 'https://huggingface.co/collections/336labs/turborua',
+  video: '/assets/media/turborua.mp4',
+} satisfies Paper;
+
 export const papers: Paper[] = [
-  {
-    label: 'Preprint', status: 'Preprint',
-    title: 'Think Faster, Act Better: Scaling Down Tool-Free Robot-Use Agents',
-    authors: [
-      { name: 'Dengming Zhang', equal: true }, { name: 'Jun-Tao Tang', me: true, equal: true },
-      { name: 'Kengyi Wang' }, { name: 'Xiru Hu' }, { name: 'Chenyu Wang' },
-      { name: 'Minghao Liu' }, { name: 'Enrong Xie' }, { name: 'Yilin Yang' }, { name: 'Mingda Chen' },
-    ],
-    venueFull: 'Preprint ·', venueShort: 'arXiv:2612.21840',
-    image: '/assets/papers/turborua.png', preprint: true, showEqual: true,
-    link: 'https://arxiv.org/abs/2612.21840',
-    project: 'https://littleor.github.io/TurboRUA/',
-    code: 'https://github.com/Littleor/TurboRUA',
-    huggingFace: 'https://huggingface.co/collections/336labs/turborua',
-  },
+  turboRUA,
   {
     label: 'EMNLP', status: 'Main Conference paper',
     title: 'CRAM: Centroid-Routing and Adaptive MoE for Multimodal Continual Instruction Tuning',
@@ -42,6 +46,7 @@ export const papers: Paper[] = [
     link: 'https://arxiv.org/abs/2606.02502',
     code: 'https://github.com/LAMDA-CL/EMNLP2026-CRAM',
     slides: '/assets/slides/cram-emnlp2026.pdf',
+    video: '/assets/media/cram-explainer-v2.mp4',
   },
   {
     label: 'ICLR', status: 'Conference paper',

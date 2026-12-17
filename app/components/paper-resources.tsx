@@ -8,6 +8,7 @@ export default function PaperResources({ paper }: { paper: Paper }) {
     { label: 'Hugging Face', href: paper.huggingFace },
     { label: 'Media', href: paper.media },
     { label: 'Slides', href: paper.slides },
+    { label: 'Video', href: paper.video },
   ].filter((resource) => resource.href);
 
   if (resources.length === 0) return null;
