@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VLM Encoder Eval · ICLR 2027</title>
+    <meta
+      name="description"
+      content="How do you choose a vision encoder for a given LLM? Explore RAVEL and 210 trained VLMs across 11 benchmarks."
+    />
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="data/results.js"></script>
+    <link rel="stylesheet" href="ravel.css" />
+    <script defer src="app.js"></script>
+    <script defer src="data/patches.js"></script>
+    <script defer src="ravel.js"></script>
+  </head>
+  <body>
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="paper" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5z M14 3v6h5 M9 13h6 M9 17h4" /></symbol>
+      <symbol id="github" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M12 .8a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.2.8-.6v-2c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.7 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a12 12 0 0 1 6 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.7.2 2.9.1 3.2.8.9 1.2 1.9 1.2 3.2 0 4.5-2.8 5.4-5.4 5.7.4.4.8 1.1.8 2.2v3.1c0 .4.2.7.8.6A11.5 11.5 0 0 0 12 .8Z"
+        />
+      </symbol>
+      <symbol id="db" viewBox="0 0 24 24">
+        <ellipse cx="12" cy="5" rx="8" ry="3" />
+        <path d="M4 5v14c0 4 16 4 16 0V5 M4 12c0 4 16 4 16 0" />
+      </symbol>
+    </svg>
+    <header>
+      <div id="scroll-progress"></div>
+      <nav class="wrap">
+        <a class="brand" href="#overview"><img src="mark.svg" alt="" />VLM Encoder Eval</a>
+        <div class="nav-links">
+          <a href="#overview">Overview</a><a href="#method">Method</a><a href="#comparison">Results</a
+          ><a href="#results">Leaderboard</a><a href="#cite">BibTeX</a>
+        </div>
+        <a class="top-paper" href="https://arxiv.org/abs/2610.05413">arXiv ↗</a>
+      </nav>
+    </header>
+    <main class="wrap">
+      <section id="overview">
+        <h1>
+          A Strong Baseline for <span>Evaluating Vision Encoders</span><br />
+          in Multimodal Large Language Models <small>ICLR 2027</small>
+        </h1>
+        <div class="authors">
+          Yilin Yang<sup>1*</sup>, <a href="https://juntaotang.github.io/">Jun-Tao Tang</a><sup>2*</sup>,
+          Kengyi Wang<sup>3</sup>, Siyuan Su<sup>3</sup>, Gaoyong Luo<sup>4</sup>,
+          <a href="https://mingdachen.github.io/">Mingda Chen</a><sup>1†</sup>
+        </div>
+        <div class="affiliations">
+          <span><sup>1</sup> Shanghai Jiao Tong University</span><span><sup>2</sup> Nanjing University</span
+          ><span><sup>3</sup> Fudan University</span><span><sup>4</sup> Independent Researcher</span>
+        </div>
+        <div class="notes"><sup>*</sup> Equal contribution　<sup>†</sup> Corresponding author</div>
+        <p class="intro">
+          <b>Which vision encoder should we pair with a given LLM?</b> We trained 210 VLMs to compare 70
+          encoders across three LLMs. Our method, RAVEL, predicts the ranking before training using only
+          paired images and captions.
+        </p>
+        <div class="links">
+          <a class="primary" href="https://arxiv.org/abs/2610.05413"
+            ><svg><use href="#paper" /></svg>Paper</a
+          >
+          <a href="https://github.com/JuntaoTang/MLLM-VisionEncoder-Eval"
+            ><svg><use href="#github" /></svg>Code</a
+          >
+          <a href="https://huggingface.co/336labs/VisionEncoder-to-MLLM-ModelZoo">Model weights</a>
+          <a href="https://huggingface.co/datasets/336labs/VisionEncoder-Eval-ReproData"
+            ><svg><use href="#db" /></svg>Data</a
+          >
+          <a href="#results">Full results ↓</a>
+        </div>
+        <figure class="lab">
+          <div class="head">
+            <strong>Encoder selection</strong>
+            <div class="switch" id="models" role="group" aria-label="Target language model"></div>
+            <div class="playback">
+              <button id="auto" aria-pressed="true" title="Cycle through all encoders">Auto</button
+              ><button id="prev" aria-label="Previous encoder">‹</button
+              ><button id="pause-motion" aria-label="Pause animation"></button
+              ><button id="next" aria-label="Next encoder">›</button>
+            </div>
+          </div>
+          <div class="stage">
+            <div class="wiring">
+              <canvas id="flow" aria-hidden="true"></canvas>
+              <div class="pool">
+                <div class="key">70 vision encoders</div>
+                <div id="families"></div>
+              </div>
+              <div class="core">
+                <div class="key">Target LLM</div>
+                <div class="chip">
+                  <svg viewBox="0 0 200 174" id="silicon" aria-hidden="true"></svg
+                  ><strong id="core-name"></strong>
+                </div>
+                <span id="model-size"></span>
+              </div>
+            </div>
+            <div class="output">
+              <div class="key">Selected encoder</div>
+              <button id="selected-name" title="View all benchmark scores"></button>
+              <div class="scoreboard">
+                <div><small>Avg. score</small><b id="score"></b></div>
+                <div><small>Rank</small><b id="rank"></b></div>
+              </div>
+              <div id="scores-mini" aria-label="11 benchmark scores"></div>
+              <div class="mini-label" id="mini-label">11 downstream benchmarks</div>
+              <button id="best">Show top encoder <span>→</span></button>
+            </div>
+          </div>
+          <figcaption>
+            <div class="legend">
+              <span class="lang">43 language-supervised</span><span class="ssl">22 self-supervised</span
+              ><span class="disc">5 discrete</span>
+            </div>
+            <span>Select a square to hold an encoder fixed.</span>
+          </figcaption>
+        </figure>
+        <p class="caption">
+          <b>Figure 1.</b> Each square is one encoder. Scores are measured after VLM training and averaged
+          across 11 benchmarks. Ranks are relative to the 70 encoders paired with the selected LLM.
+        </p>
+      </section>
+      <section id="method">
+        <h2>
+          <span>1</span> RAVEL
+          <small>Retrieval-based Assessment of Vision Encoders for Language Models</small>
+        </h2>
+        <p>
+          Given a set of image–caption pairs, do the vision encoder and the LLM retrieve the same neighbors?
+          RAVEL measures how often their top neighbors overlap, without training a VLM.
+        </p>
+        <div class="rv" id="rv-demo">
+          <div class="rv-heading">
+            <h3>1.1　Stabilized PCA whitening</h3>
+            <button id="rv-replay">↻ Replay</button>
+          </div>
+          <p>
+            Features often cluster along a few directions. We fit PCA separately to image patches and
+            mean-pooled captions, then rescale each principal component. Adding ε keeps small, potentially
+            noisy directions from growing too much.
+          </p>
+          <div class="rv-box" id="rv-pca">
+            <div class="pc-row pc-header">
+              <b>Feature space</b><b>Raw features</b><b>Center &amp; rotate</b><b>Whiten</b
+              ><b>L₂ normalize</b>
+            </div>
+            <div class="pc-row">
+              <b>Image patches</b>
+              <div id="rv-patch-cloud"></div>
+            </div>
+            <div class="pc-row">
+              <b>Captions</b>
+              <div id="rv-text-cloud"></div>
+            </div>
+            <div class="pc-settings">
+              <span class="pc-formula">z′ = (Λ + εI)<sup>−½</sup> U<sup>⊤</sup>(z − μ)</span>
+              <div class="switch" id="rv-eps">
+                <button aria-pressed="false">ε = 0</button
+                ><button aria-pressed="true">ε = 10⁻⁴ (RAVEL)</button>
+              </div>
+              <span>Gain at λ = 2.5 × 10⁻⁵　<strong id="rv-gain">89.4×</strong></span>
+            </div>
+          </div>
+          <p class="caption">
+            <b>Figure 2.</b> In this 2D example, switching ε from 0 to 10⁻⁴ reduces the gain on the weaker
+            visual component from 200× to 89.4×. Each row has its own PCA basis.
+          </p>
+          <div class="rv-heading" id="scoring">
+            <h3>1.2　Fine-grained similarity scoring</h3>
+            <button id="rv-play">Ⅱ Pause</button>
+          </div>
+          <p>
+            Each photo is divided into 96 patches. Select a patch in either image to find its best match
+            anywhere in the other. The two wings line up even though the birds face opposite directions.
+          </p>
+          <figure class="rv-box patch-figure">
+            <div class="patch-tools">
+              <div id="rv-presets" aria-label="Example patches">
+                <button>Wing</button><button>Eye</button><button>Breast</button><button>Bill</button
+                ><button>Background</button>
+              </div>
+              <button id="rv-map" aria-pressed="false">Show similarity map</button>
+            </div>
+            <div class="patch-pair">
+              <div
+                id="rv-a"
+                class="patch-photo"
+                role="group"
+                aria-label="Image A, a kingfisher facing right in a woodland"
+              ></div>
+              <div
+                id="rv-b"
+                class="patch-photo"
+                role="group"
+                aria-label="Image B, a kingfisher facing left by water"
+              ></div>
+              <svg class="patch-wire" viewBox="0 0 1000 288" preserveAspectRatio="none" aria-hidden="true">
+                <path />
+                <path />
+                <path />
+              </svg>
+              <span id="rv-cos"></span>
+            </div>
+            <div class="patch-labels">
+              <div><b>A</b><span id="rv-label-a"></span></div>
+              <div><b>B</b><span id="rv-label-b"></span></div>
+            </div>
+            <div class="patch-math">
+              <div class="patch-detail">
+                <i id="rv-crop-a"></i><span id="rv-arrow"></span><i id="rv-crop-b"></i>
+                <div><b>Best match</b><span id="rv-max"></span></div>
+              </div>
+              <button class="patch-average" id="rv-ab">
+                <i></i><span>A → B mean<strong></strong></span>
+              </button>
+              <button class="patch-average" id="rv-ba">
+                <i></i><span>B → A mean<strong></strong></span>
+              </button>
+              <div class="patch-final">
+                <b>Image similarity</b><strong id="rv-total"></strong><span id="rv-equation"></span>
+              </div>
+            </div>
+          </figure>
+          <p class="caption">
+            <b>Figure 3.</b> Each blue cell shows one patch’s best score. We average the 96 maxima in each
+            direction, then average the two means. This illustration uses color histograms from generated
+            images. RAVEL uses encoder features for image patches and compares mean-pooled caption vectors
+            directly.
+          </p>
+          <div class="rv-heading" id="overlap"><h3>1.3　Neighborhood overlap</h3></div>
+          <p>
+            Each letter identifies one image–caption pair. Select a point to change the query, or switch the
+            vision encoder to see how its neighbors move. The LLM’s text space stays fixed.
+          </p>
+          <figure class="rv-box spaces">
+            <div class="space-tools">
+              <div>
+                Vision encoder
+                <div id="rv-enc" class="switch"><button>Encoder 1</button><button>Encoder 2</button></div>
+              </div>
+              <div>
+                Neighbors (k)
+                <div id="rv-k" class="switch">
+                  <button>1</button><button>2</button><button>3</button><button>4</button>
+                </div>
+              </div>
+            </div>
+            <div class="space-pair">
+              <div class="space-side">
+                <div class="space-title"><b>Image space</b><span id="rv-visids"></span></div>
+                <svg id="rv-images" viewBox="0 0 400 246" aria-label="Image neighbors"></svg>
+              </div>
+              <div class="space-side">
+                <div class="space-title"><b>Text space</b><span id="rv-txtids"></span></div>
+                <svg id="rv-texts" viewBox="0 0 400 246" aria-label="Caption neighbors"></svg>
+              </div>
+            </div>
+            <div class="dot-key">
+              <span>Query</span><span>Shared neighbor</span><span>Image only</span><span>Text only</span>
+            </div>
+            <div class="space-footer" aria-live="polite">
+              <div><span id="rv-intersect"></span><b id="rv-common"></b></div>
+              <div><span>Query overlap</span><b id="rv-fraction"></b></div>
+              <div><span>Mean over all queries</span><b id="rv-mean"></b></div>
+            </div>
+          </figure>
+          <p class="caption">
+            <b>Figure 4.</b> The circles show the <i>k</i> nearest neighbors in a 2D example. RAVEL averages
+            the fraction of shared neighbors over all pairs. A higher score predicts a better match between
+            encoder and LLM.
+          </p>
+        </div>
+      </section>
+      <section id="comparison">
+        <h2><span>2</span> Correlation with downstream performance</h2>
+        <p>
+          We compare each metric’s predicted ranking with the ranking from 70 trained VLMs per backbone. RAVEL
+          achieves the highest Spearman correlation on all three LLMs, reaching <b>0.897 on Qwen2.5</b>.
+        </p>
+        <div class="compare"><div id="correlation-bars"></div></div>
+        <p class="caption">
+          <b>Table 1.</b> Spearman’s ρ and Pearson’s r across 70 encoders. Higher is better. All methods use
+          matched compute budgets except AC Policy.
+        </p>
+      </section>
+      <section id="results">
+        <h2><span>3</span> Downstream results</h2>
+        <div class="explorer">
+          <div class="tools">
+            <input
+              type="search"
+              id="search"
+              aria-label="Search encoders"
+              placeholder="Search vision encoders…"
+            />
+            <select aria-label="Backbone" id="results-llm">
+              <option value="all" selected>All 3 LLMs</option>
+              <option value="qwen25">Qwen2.5-1.5B</option>
+              <option value="qwen3">Qwen3-1.7B</option>
+              <option value="smollm2">SmolLM2-1.7B</option>
+            </select>
+            <label class="metric"
+              ><span>Sort by</span
+              ><select id="results-metric" aria-label="Leaderboard metric">
+                <option value="average">Average</option>
+                <option value="name">Encoder name</option>
+              </select></label
+            >
+            <div class="switch">
+              <button id="table-view">Table</button><button id="matrix-view">Matrix</button>
+            </div>
+            <button id="export-csv">↓ CSV</button>
+          </div>
+          <div class="filters">
+            <button data-family="all" aria-pressed="true">All encoders</button
+            ><button data-family="Lang." class="lang">Language-supervised</button
+            ><button data-family="SSL" class="ssl">Self-supervised</button
+            ><button data-family="Discrete" class="disc">Discrete</button
+            ><span id="result-count" aria-live="polite"></span>
+          </div>
+          <div id="result-table" class="scroll">
+            <table>
+              <thead>
+                <tr id="columns"></tr>
+              </thead>
+              <tbody id="result-body"></tbody>
+            </table>
+          </div>
+          <div id="result-matrix" class="scroll" hidden></div>
+        </div>
+        <p class="caption">
+          Click a column to sort or a model to inspect all scores. Avg. is the unweighted mean over 11
+          benchmarks. MSCOCO and Flickr30K report CIDEr × 100.
+          <a href="data/ground_truth.json" download>Download full JSON ↓</a>
+        </p>
+      </section>
+      <section id="cite">
+        <h2>BibTeX</h2>
+        <div class="citation">
+          <button id="copy-citation">Copy BibTeX</button>
+          <pre id="bibtex">
+@inproceedings{yang2027strong,
+  title     = {A Strong Baseline for Evaluating Vision Encoders in Multimodal Large Language Models},
+  author    = {Yilin Yang and Jun-Tao Tang and Kengyi Wang and Siyuan Su and Gaoyong Luo and Mingda Chen},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2027}
+}</pre
+          >
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <a href="#overview">↑ VLM Encoder Eval</a
+      ><a href="https://github.com/JuntaoTang/MLLM-VisionEncoder-Eval#try-your-own-metric"
+        >Evaluate your own metric ↗</a
+      >
+    </footer>
+    <dialog id="detail-dialog" aria-labelledby="detail-title">
+      <div class="dialog-top">
+        <span class="control-label">MODEL DETAILS</span
+        ><button id="close-detail" aria-label="Close model details">✕</button>
+      </div>
+      <h3 id="detail-title"></h3>
+      <p id="detail-subtitle"></p>
+      <div id="detail-scores"></div>
+      <button class="button" id="detail-done">Done</button>
+    </dialog>
+    <noscript
+      ><p class="wrap">
+        Enable JavaScript to explore the interactive diagrams and evaluation results. The full data is
+        available in the JSON download above.
+      </p></noscript
+    >
+  </body>
+</html>
